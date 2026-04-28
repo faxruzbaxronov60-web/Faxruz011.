@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faxruz Baxronov | Shaxsiy portfel</title>
+   
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: #000000;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+ 
+        header {
+            background: rgba(0,0,0,0.95);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid #1f1f2a;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #e2e8f0;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #a855f7;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 80px 0 60px;
+            text-align: center;
+        }
+
+        .hero-text .badge {
+            background: #1e1a2e;
+            color: #c084fc;
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+            border: 1px solid #3b2a5c;
+        }
+
+        .hero-text h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .hero-text .highlight {
+            color: #c084fc;
+            border-bottom: 3px solid #a855f7;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            max-width: 600px;
+            margin: 20px auto;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.25s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #8b5cf6;
+            color: white;
+            box-shadow: 0 6px 14px rgba(139,92,246,0.3);
+        }
+
+        .btn-primary:hover {
+            background: #7c3aed;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            border: 2px solid #a855f7;
+            color: #c084fc;
+        }
+
+        .btn-outline:hover {
+            background: #a855f7;
+            color: black;
+        }
+
+        section {
+            padding: 70px 0;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            color: #f1f5f9;
+        }
+
+        .section-title:after {
+            content: '';
+            width: 70px;
+            height: 4px;
+            background: #a855f7;
+            display: block;
+            margin: 12px auto 0;
+            border-radius: 4px;
+        }
+
+        /* Statistika */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #0f0f12;
+            border-radius: 24px;
+            padding: 35px 20px;
+            text-align: center;
+            border: 1px solid #2a2a35;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #a855f7;
+        }
+
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #c084fc;
+        }
+
+        .stat-label {
+            color: #9ca3af;
+            margin-top: 10px;
+        }
+
+        /* Loyihalar */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: #0f0f12;
+            border-radius: 24px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            border: 1px solid #2a2a35;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px rgba(139,92,246,0.2);
+            border-color: #a855f7;
+        }
+
+        .project-icon {
+            font-size: 2.4rem;
+            color: #c084fc;
+            margin-bottom: 16px;
+        }
+
+        .project-card h3 {
+            margin-bottom: 12px;
+            color: white;
+        }
+
+        .project-card p {
+            color: #a1a1aa;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 16px 0;
+        }
+
+        .tag {
+            background: #1e1a2e;
+            color: #d8b4fe;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Xizmatlar */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #0f0f12;
+            border-radius: 24px;
+            padding: 30px 20px;
+            text-align: center;
+            border: 1px solid #2a2a35;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: #a855f7;
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            color: #c084fc;
+            margin-bottom: 15px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 10px;
+        }
+
+        /* Mijoz fikri */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: #0f0f12;
+            border-radius: 24px;
+            padding: 25px;
+            border: 1px solid #2a2a35;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: #cbd5e1;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-author {
+            color: #c084fc;
+            font-weight: 600;
+        }
+
+        /* Ko'nikmalar */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .skill-item {
+            background: #0f0f12;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            border: 1px solid #2a2a35;
+            transition: 0.2s;
+            color: #e2e8f0;
+        }
+
+        .skill-item i {
+            color: #c084fc;
+            margin-right: 8px;
+        }
+
+        .skill-item:hover {
+            border-color: #a855f7;
+        }
+
+        /* Loyiha qo'shish formasi */
+        .add-project-form {
+            background: #0f0f12;
+            border-radius: 24px;
+            padding: 30px;
+            margin-top: 50px;
+            border: 1px solid #2a2a35;
+        }
+
+        .form-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .form-group input, .form-group textarea {
+            flex: 1;
+            padding: 12px 16px;
+            background: #1a1a24;
+            border: 1px solid #2a2a35;
+            border-radius: 12px;
+            color: white;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            width: 100%;
+            resize: vertical;
+        }
+
+        .add-project-btn {
+            background: #8b5cf6;
+            color: white;
+            padding: 12px 28px;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Kontakt */
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+        }
+
+        .contact-card {
+            background: #0f0f12;
+            padding: 22px 35px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #e2e8f0;
+            font-weight: 600;
+            transition: 0.2s;
+            border: 1px solid #2a2a35;
+        }
+
+        .contact-card i {
+            font-size: 1.6rem;
+            color: #c084fc;
+        }
+
+        .contact-card:hover {
+            background: #a855f7;
+            color: black;
+        }
+
+        .contact-card:hover i {
+            color: black;
+        }
+
+        footer {
+            background: #050505;
+            color: #71717a;
+            text-align: center;
+            padding: 28px 0;
+            border-top: 1px solid #1f1f2a;
+        }
+
+        @media (max-width: 760px) {
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            .nav-links {
+                gap: 15px;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">🟣 F.B.</div>
+            <ul class="nav-links">
+                <li><a href="#home">Bosh sahifa</a></li>
+                <li><a href="#stats">Statistika</a></li>
+                <li><a href="#projects">Loyihalar</a></li>
+                <li><a href="#services">Xizmatlar</a></li>
+                <li><a href="#skills">Ko'nikmalar</a></li>
+                <li><a href="#contact">Aloqa</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+   
+    <section id="home">
+        <div class="container hero">
+            <div class="hero-text">
+                <div class="badge"> Dasturchi | Creator | Innovator</div>
+                <h1>Salom, men <span class="highlight">Faxruz Baxronov</span></h1>
+                <p>Zamonaviy veb-ilovalar yarataman. Muammolarni chiroyli yechimlarga aylantiraman.</p>
+                <div class="btn-group">
+                    <a href="#projects" class="btn btn-primary">Loyihalarim <i class="fas fa-arrow-right"></i></a>
+                    <a href="#contact" class="btn btn-outline">Bog‘lanish</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <section id="stats" style="background: #03030a;">
+        <div class="container">
+            <h2 class="section-title"> Statistika</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">3+</div>
+                    <div class="stat-label">Yil tajriba</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="projectCount">6</div>
+                    <div class="stat-label">Bajarilgan loyihalar</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Mamnun mijozlar</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Qo'llab-quvvatlash</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title"> Loyihalarim</h2>
+            <div class="projects-grid" id="projectsGrid">
+              
+            </div>
+
+           
+
+    
+    <section id="services" style="background: #03030a;">
+        <div class="container">
+            <h2 class="section-title"> Xizmatlarim</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-code"></i>
+                    <h3>Veb dasturlash</h3>
+                    <p>Zamonaviy va responsive veb-saytlar yaratish</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3>Mobil ilovalar</h3>
+                    <p>React Native orqali cross-platform ilovalar</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-database"></i>
+                    <h3>Backend API</h3>
+                    <p>Node.js va MongoDB bilan kuchli backend</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-paint-brush"></i>
+                    <h3>UI/UX Dizayn</h3>
+                    <p>Chiroyli va qulay interfeyslar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="testimonials">
+        <div class="container">
+            <h2 class="section-title"> Mijozlar fikri</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">"Faxruz juda professional dasturchi. Loyihamizni vaqtida va sifatli yakunladi. Tavsiya qilaman!"</div>
+                    <div class="testimonial-author">— Dilnoza Rahimova</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">"Ajoyib jamoa bilan ishladik. Muloqot va texnik jihatdan mukammal."</div>
+                    <div class="testimonial-author">— Jamshid Karimov</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-text">"Tez va sifatli. Veb-saytim aynan xohlaganimdek bo'ldi. Rahmat!"</div>
+                    <div class="testimonial-author">— Sevara Xolmatova</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="skills" style="background: #03030a;">
+        <div class="container">
+            <h2 class="section-title"> Texnologiyalar</h2>
+            <div class="skills-container">
+                <div class="skill-item"><i class="fab fa-js"></i> JavaScript</div>               
+                <div class="skill-item"><i class="fab fa-python"></i> Python</div>                
+                <div class="skill-item"><i class="fab fa-git-alt"></i> Git/GitHub</div>
+                <div class="skill-item"><i class="fab fa-figma"></i> Figma</div>
+                <div class="skill-item"><i class="fab fa-bootstrap"></i> Bootstrap</div>
+                <div class="skill-item"><i class="fas fa-mobile-alt"></i> Responsive design</div>
+            </div>
+        </div>
+    </section>
+
+  
+    <section id="contact" style="background: #03030a;">
+        <div class="container">
+            <h2 class="section-title"> Bog‘lanish</h2>
+            <div class="contact-links">
+                <a href="mailto:faxruz@example.com" class="contact-card">
+                    <i class="fas fa-envelope"></i> <span>@faxruzbaxronov60</span>
+                </a>
+                <a href="#" class="contact-card">
+                    <i class="fab fa-telegram"></i> <span>@14🪑 Faxruz_777 ❤️M❤️</span>
+                </a>
+                <a href="#" class="contact-card">
+                    <i class="fab fa-github"></i> <span>github.com/faxruzb</span>
+                </a>
+            </div>
+            <div style="max-width: 500px; margin: 40px auto 0; text-align: center;">
+                <p style="color:#9ca3af;"> Xabar qoldirish uchun ijtimoiy tarmoqlarga yozing</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2026 Faxruz Baxronov — Shaxsiy portfel. Barcha huquqlar himoyalangan.</p>
+    </div>
+</footer>
+
+<script>
+   
+let projects = [
+    { 
+        name: "Abteka sayt", 
+        desc: "Haqiyqi apteka sayt yaratiladi.", 
+        tags: [],
+        githubUrl: "https://github.com/username/weather-app"
+    },
+    { 
+        name: "Magazin sayt", 
+        desc: "Onlayn magazin ", 
+        tags: [],
+        githubUrl: "https://github.com/username/ecommerce-api"
+    },
+    { 
+        name: "Portfolio veb-sayt", 
+        desc: "Shaxsiy brending va loyihalarni namoyish qilish.", 
+        tags: [],
+        githubUrl: "https://github.com/username/portfolio-site"
+    },
+    { 
+        name: "Kwork", 
+        desc: "Kworkdagi vazifalarni ham qilaman", 
+        tags: [],
+        githubUrl: "https://faxruzbaxronov60-web.github.io/faxaa/"
+    },
+   
+];
+
+
+projects.map(project => {
+    return `
+        <div class="project-card">
+            <h3>${project.name}</h3>
+            <p>${project.desc}</p>
+            <a href="${project.githubUrl}" target="_blank">GitHub'da ko'rish</a>
+        </div>
+    `;
+});
+
+    
+    function renderProjects() {
+        const grid = document.getElementById('projectsGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        projects.forEach((project, idx) => {
+            const card = document.createElement('div');
+            card.className = 'project-card';
+            card.innerHTML = `
+                <div class="project-icon"><i class="fas fa-${getIcon(idx)}"></i></div>
+                <h3>${project.name}</h3>
+                <p>${project.desc}</p>
+                <div class="project-tags">
+                    ${project.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+    
+        const projectCountSpan = document.getElementById('projectCount');
+        if (projectCountSpan) {
+            projectCountSpan.innerText = projects.length;
+        }
+    }
+
+    function getIcon(idx) {
+        const icons = ['cloud-sun', 'store', 'chalkboard-user', 'tasks', 'comments', 'robot'];
+        return icons[idx % icons.length];
+    }
+
+
+    function addNewProject() {
+        const nameInput = document.getElementById('projectName');
+        const descInput = document.getElementById('projectDesc');
+        const tagsInput = document.getElementById('projectTags');
+
+        const name = nameInput.value.trim();
+        const desc = descInput.value.trim();
+        const tagsStr = tagsInput.value.trim();
+
+        if (!name || !desc) {
+            alert("Iltimos, loyiha nomi va tavsifini kiriting!");
+            return;
+        }
+
+        const tags = tagsStr ? tagsStr.split(',').map(t => t.trim()) : ['Yangi'];
+        
+        projects.push({ name: name, desc: desc, tags: tags });
+        renderProjects();
+
+
+        nameInput.value = '';
+        descInput.value = '';
+        tagsInput.value = '';
+
+        alert(`"${name}" loyihasi qo'shildi!`);
+    }
+
+    
+    renderProjects();
+
+    
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 100;
+            if (scrollY >= sectionTop) {
+                current = section.getAttribute('id');
+            }
+        });
+        navLinks.forEach(link => {
+            link.style.color = '#e2e8f0';
+            if (link.getAttribute('href') === `#${current}`) {
+                link.style.color = '#c084fc';
+            }
+        });
+    });
+</script>
+</body>
+</html>
